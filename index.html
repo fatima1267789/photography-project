@@ -2,12 +2,342 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>photography-project</title>
+    <meta
+      name="description"
+      content="Fatima Lens — thoughtful portrait, landscape, and event photography by Fatima Ait Addi."
+    />
+    <meta name="theme-color" content="#11110f" />
+    <title>Fatima Lens — Photography by Fatima Ait Addi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.js"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div class="ambient-layer" data-ambient aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Fatima Lens home">
+        <span class="brand-name"><span>Fatima</span> <em>Lens</em></span>
+        <span class="brand-caption">Photography by Fatima Ait Addi</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact"
+          >Let’s talk <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div
+          class="hero-image"
+          role="img"
+          aria-label="Photographer capturing a moment in an autumn forest"
+        ></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> Photography with feeling</p>
+          <h1 id="hero-title">A moment,<br />made <em>everlasting.</em></h1>
+          <p class="hero-copy">
+            Honest stories, quiet details, and the light in between.
+          </p>
+          <a class="button button-light" href="#gallery"
+            >Explore my work <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <p class="hero-index">01 <span>/</span> 04</p>
+        <span class="hero-location">Available for stories near &amp; far</span>
+      </section>
+
+      <section
+        class="gallery-section section-wrap"
+        id="gallery"
+        aria-labelledby="gallery-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> A few things I’ve seen</p>
+            <h2 id="gallery-title">My <em>Gallery</em></h2>
+          </div>
+          <p class="section-note">Little pieces of life, held in light.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button
+            class="gallery-card gallery-card-tall"
+            type="button"
+            data-gallery-index="0"
+            data-title="The golden hour"
+            data-category="Landscape · 2024"
+            data-details="The last light of day settling over a quiet field."
+            aria-label="View The golden hour photograph"
+          >
+            <img
+              src="./sens.jpg"
+              alt="Golden light falling over a green leaf at sunset"
+            />
+            <span class="gallery-card-caption"
+              ><span>The golden hour</span><span>↗</span></span
+            >
+          </button>
+          <button
+            class="gallery-card"
+            type="button"
+            data-gallery-index="1"
+            data-title="Where the day ends"
+            data-category="Seascape · 2024"
+            data-details="A slow evening by the water, just before the sun slips away."
+            aria-label="View Where the day ends photograph"
+          >
+            <img src="./view.jpg" alt="Sun setting over a calm shoreline" />
+            <span class="gallery-card-caption"
+              ><span>Where the day ends</span><span>↗</span></span
+            >
+          </button>
+          <button
+            class="gallery-card gallery-card-tall"
+            type="button"
+            data-gallery-index="2"
+            data-title="Behind the frame"
+            data-category="On location · 2024"
+            data-details="A little glimpse of the hands and heart behind each photograph."
+            aria-label="View Behind the frame photograph"
+          >
+            <img
+              src="./tatch.jpg"
+              alt="Photographer holding a camera while taking a picture"
+            />
+            <span class="gallery-card-caption"
+              ><span>Behind the frame</span><span>↗</span></span
+            >
+          </button>
+          <button
+            class="gallery-card"
+            type="button"
+            data-gallery-index="3"
+            data-title="A photographer’s eye"
+            data-category="Portrait · 2024"
+            data-details="Finding connection, even from the other side of the lens."
+            aria-label="View A photographer’s eye photograph"
+          >
+            <img
+              src="./camera.jpeg"
+              alt="Photographer with a camera in an autumn forest"
+            />
+            <span class="gallery-card-caption"
+              ><span>A photographer’s eye</span><span>↗</span></span
+            >
+          </button>
+        </div>
+        <p class="gallery-hint">
+          Select a photograph to take a closer look
+          <span aria-hidden="true">↗</span>
+        </p>
+      </section>
+
+      <section
+        class="story-section section-wrap"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="quote-panel">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            Photography is the art of noticing what the heart already knows.
+          </blockquote>
+          <p class="quote-credit"><span></span> A note to remember</p>
+          <div class="quote-decoration" aria-hidden="true">F&nbsp;L</div>
+        </div>
+        <div class="about-panel">
+          <p class="eyebrow"><span></span> Behind the lens</p>
+          <h2 id="about-title">Hello, I’m <em>Fatima.</em></h2>
+          <p class="about-copy">
+            I’m a photographer drawn to the honest, unhurried moments that make
+            a story yours. From sunlit portraits to the landscapes we return to,
+            I make images that feel as real as the day they happened.
+          </p>
+          <p class="about-copy about-copy-muted">
+            My approach is relaxed and personal: a little direction when you
+            need it, and room to simply be yourself.
+          </p>
+          <div class="services" aria-label="Photography services">
+            <span>Portraits</span>
+            <span>Landscapes</span>
+            <span>Weddings &amp; events</span>
+            <span>Brand stories</span>
+          </div>
+          <a class="text-link" href="mailto:fatimadigitalstore1@gmail.com"
+            >Let’s make something meaningful
+            <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="contact-section"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <p class="eyebrow"><span></span> Have a story in mind?</p>
+        <h2 id="contact-title">Let’s make it <em>lasting.</em></h2>
+        <button class="button button-outline" type="button" data-booking-open>
+          Get in touch <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a
+        class="brand footer-brand"
+        href="#home"
+        aria-label="Fatima Lens, back to top"
+      >
+        <span class="brand-name"><span>Fatima</span> <em>Lens</em></span>
+      </a>
+      <p>Photographs made with care, by Fatima.</p>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+      <span class="footer-copyright"
+        >© <span data-year></span> Fatima Lens</span
+      >
+    </footer>
+
+    <div class="camera-flash" data-camera-flash aria-hidden="true"></div>
+    <div class="camera-cursor" data-camera-cursor aria-hidden="true">
+      <span class="camera-cursor__icon">
+        <svg viewBox="0 0 32 28" fill="none">
+          <path
+            d="M7.25 8.5h3.2L12 6.25h7L20.8 8.5h3.95c1.1 0 2 .9 2 2v10.25c0 1.1-.9 2-2 2H7.25c-1.1 0-2-.9-2-2V10.5c0-1.1.9-2 2-2Z"
+          />
+          <circle cx="16" cy="15.6" r="4.65" />
+          <circle cx="16" cy="15.6" r="2.35" />
+          <path d="M22.75 11.6h1.5" />
+          <path class="camera-cursor__flash-mark" d="m16 2 .8 2.2L19 5l-2.2.8L16 8l-.8-2.2L13 5l2.2-.8L16 2Z" />
+        </svg>
+      </span>
+    </div>
+
+    <dialog class="lightbox" data-lightbox aria-label="Photograph viewer">
+      <button
+        class="lightbox-close"
+        type="button"
+        data-lightbox-close
+        aria-label="Close photograph viewer"
+      >
+        ×
+      </button>
+      <button
+        class="lightbox-arrow lightbox-previous"
+        type="button"
+        data-lightbox-previous
+        aria-label="Previous photograph"
+      >
+        ←
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" data-lightbox-image src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <div>
+            <p class="lightbox-category" data-lightbox-category></p>
+            <h2 class="lightbox-title" data-lightbox-title></h2>
+            <p class="lightbox-details" data-lightbox-details></p>
+          </div>
+          <span class="lightbox-count" data-lightbox-count></span>
+        </figcaption>
+      </figure>
+      <button
+        class="lightbox-arrow lightbox-next"
+        type="button"
+        data-lightbox-next
+        aria-label="Next photograph"
+      >
+        →
+      </button>
+    </dialog>
+
+    <dialog
+      class="booking-modal"
+      data-booking-modal
+      aria-labelledby="booking-title"
+      aria-describedby="booking-description"
+    >
+      <button
+        class="booking-close"
+        type="button"
+        data-booking-close
+        aria-label="Close booking form"
+      >
+        ×
+      </button>
+      <div class="booking-content">
+        <p class="eyebrow"><span></span> Start a conversation</p>
+        <h2 class="booking-title" id="booking-title">Let’s plan your <em>session.</em></h2>
+        <p class="booking-description" id="booking-description">
+          Choose a session and add your name. Your preferred date is optional.
+        </p>
+
+        <form class="booking-form" data-booking-form>
+          <label class="booking-field">
+            <span>Your name</span>
+            <input
+              type="text"
+              name="clientName"
+              autocomplete="name"
+              placeholder="Name"
+              maxlength="100"
+              required
+            />
+          </label>
+
+          <label class="booking-field">
+            <span>Session type</span>
+            <select name="sessionType" required>
+              <option value="" disabled selected>Select a session</option>
+              <option value="Portrait">Portrait</option>
+              <option value="Event / Wedding">Event / Wedding</option>
+              <option value="Product / Brand">Product / Brand</option>
+              <option value="Street / Lifestyle">Street / Lifestyle</option>
+            </select>
+          </label>
+
+          <label class="booking-field">
+            <span>Preferred date <small>(optional)</small></span>
+            <input type="date" name="preferredDate" />
+          </label>
+
+          <button class="button booking-submit" type="submit" data-booking-submit>
+            Continue to Gmail <span aria-hidden="true">↗</span>
+          </button>
+          <p class="booking-success" data-booking-success role="status" hidden>
+            Gmail compose opened in a new tab. Review and send your request there.
+          </p>
+          <p class="booking-fallback" data-booking-fallback role="status" hidden>
+            Gmail couldn’t open in a new tab.
+            <a data-booking-gmail-fallback href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fatimadigitalstore1@gmail.com">
+              Open your pre-filled request in this tab
+            </a>
+            <a data-booking-mailto href="mailto:fatimadigitalstore1@gmail.com">
+              Send your request with your email app
+            </a>
+          </p>
+        </form>
+
+        <a
+          class="booking-direct-link"
+          href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=fatimadigitalstore1@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Prefer to write your own? <span>Open Gmail directly ↗</span>
+        </a>
+      </div>
+    </dialog>
   </body>
 </html>

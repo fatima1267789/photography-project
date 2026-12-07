@@ -4,12 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && tsc --ignoreConfig main.ts --target ES2022 --module ES2022 --lib ES2022,DOM --strict --skipLibCheck --noEmit false && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@types/three": "^0.187.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
