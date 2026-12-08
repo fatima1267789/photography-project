@@ -130,7 +130,7 @@ function initializeAmbientBackground() {
     if (!layer)
         return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const particleCount = window.matchMedia("(max-width: 640px)").matches ? 13 : 22;
+    const particleCount = window.matchMedia("(max-width: 640px)").matches ? 6 : 10;
     const particles = Array.from({ length: particleCount }, (_, index) => createAmbientParticle(index % 5 === 0 ? "camera" : "star"));
     particles.forEach(({ element }) => layer.append(element));
     const positionParticle = (particle, time) => {
@@ -309,22 +309,24 @@ function closeBookingModal(state) {
     }, 190);
 }
 function initializeBookingModal() {
-    const openButton = document.querySelector("[data-booking-open]");
+    const openButtons = Array.from(document.querySelectorAll("[data-booking-open]"));
     const dialog = document.querySelector("[data-booking-modal]");
     const form = document.querySelector("[data-booking-form]");
     const closeButton = document.querySelector("[data-booking-close]");
     const submitButton = form?.querySelector("[data-booking-submit]");
     const clientNameField = form?.querySelector('[name="clientName"]');
+    const sessionTypeField = form?.querySelector('[name="sessionType"]');
     const successMessage = document.querySelector("[data-booking-success]");
     const fallbackMessage = document.querySelector("[data-booking-fallback]");
     const gmailFallback = document.querySelector("[data-booking-gmail-fallback]");
     const mailtoFallback = document.querySelector("[data-booking-mailto]");
-    if (!openButton ||
+    if (openButtons.length === 0 ||
         !dialog ||
         !form ||
         !closeButton ||
         !submitButton ||
         !clientNameField ||
+        !sessionTypeField ||
         !successMessage ||
         !fallbackMessage ||
         !gmailFallback ||
@@ -338,17 +340,23 @@ function initializeBookingModal() {
         returnFocus: null,
         closeTimer: null,
     };
-    openButton.addEventListener("click", () => {
-        if (dialog.open)
-            return;
-        state.returnFocus = openButton;
-        successMessage.hidden = true;
-        fallbackMessage.hidden = true;
-        dialog.showModal();
-        clientNameField.focus();
-        window.requestAnimationFrame(() => {
+    openButtons.forEach((openButton) => {
+        openButton.addEventListener("click", () => {
             if (dialog.open)
-                dialog.classList.add("is-open");
+                return;
+            const selectedSession = openButton.dataset.sessionType;
+            if (selectedSession && isSessionType(selectedSession)) {
+                sessionTypeField.value = selectedSession;
+            }
+            state.returnFocus = openButton;
+            successMessage.hidden = true;
+            fallbackMessage.hidden = true;
+            dialog.showModal();
+            clientNameField.focus();
+            window.requestAnimationFrame(() => {
+                if (dialog.open)
+                    dialog.classList.add("is-open");
+            });
         });
     });
     closeButton.addEventListener("click", () => closeBookingModal(state));
@@ -419,7 +427,7 @@ function initializeBookingModal() {
     });
 }
 function initializeSectionNavigation() {
-    const sectionLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+    const sectionLinks = document.querySelectorAll('a[href^="#"]');
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     sectionLinks.forEach((link) => {
         const target = document.getElementById(link.hash.slice(1));

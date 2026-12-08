@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
@@ -30,6 +30,7 @@
         <a href="#home">Home</a>
         <a href="#gallery">Gallery</a>
         <a href="#about">About</a>
+        <a href="#sessions">Sessions</a>
         <a class="nav-contact" href="#contact"
           >Let’s talk <span aria-hidden="true">↗</span></a
         >
@@ -83,6 +84,8 @@
             <img
               src="./sens.jpg"
               alt="Golden light falling over a green leaf at sunset"
+              loading="lazy"
+              decoding="async"
             />
             <span class="gallery-card-caption"
               ><span>The golden hour</span><span>↗</span></span
@@ -97,7 +100,12 @@
             data-details="A slow evening by the water, just before the sun slips away."
             aria-label="View Where the day ends photograph"
           >
-            <img src="./view.jpg" alt="Sun setting over a calm shoreline" />
+            <img
+              src="./view.jpg"
+              alt="Sun setting over a calm shoreline"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="gallery-card-caption"
               ><span>Where the day ends</span><span>↗</span></span
             >
@@ -114,6 +122,8 @@
             <img
               src="./tatch.jpg"
               alt="Photographer holding a camera while taking a picture"
+              loading="lazy"
+              decoding="async"
             />
             <span class="gallery-card-caption"
               ><span>Behind the frame</span><span>↗</span></span
@@ -131,6 +141,8 @@
             <img
               src="./camera.jpeg"
               alt="Photographer with a camera in an autumn forest"
+              loading="lazy"
+              decoding="async"
             />
             <span class="gallery-card-caption"
               ><span>A photographer’s eye</span><span>↗</span></span
@@ -178,6 +190,112 @@
             >Let’s make something meaningful
             <span aria-hidden="true">↗</span></a
           >
+        </div>
+      </section>
+
+      <section
+        class="sessions-section section-wrap"
+        id="sessions"
+        aria-labelledby="sessions-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Thoughtfully made for you</p>
+            <h2 id="sessions-title">Sessions &amp; <em>Packages</em></h2>
+          </div>
+          <p class="section-note">
+            A little space to feel at ease, and photographs to keep.
+          </p>
+        </div>
+
+        <div class="sessions-grid">
+          <article class="session-card">
+            <p class="session-number">01 <span>/ Portrait</span></p>
+            <h3>Portrait</h3>
+            <p class="session-description">
+              Unhurried, natural portraits shaped around your personality and
+              the light that feels like you.
+            </p>
+            <dl class="session-details">
+              <div><dt>Time</dt><dd>60–90 minutes</dd></div>
+              <div><dt>Photographs</dt><dd>25+ edited images</dd></div>
+              <div><dt>Delivery</dt><dd>Private online gallery</dd></div>
+            </dl>
+            <button
+              class="button session-book"
+              type="button"
+              data-booking-open
+              data-session-type="Portrait"
+            >
+              Book this session <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="session-card">
+            <p class="session-number">02 <span>/ Event &amp; Wedding</span></p>
+            <h3>Event <em>&amp;</em> Wedding</h3>
+            <p class="session-description">
+              The big moments and the in-between ones, documented with a
+              thoughtful, unobtrusive eye.
+            </p>
+            <dl class="session-details">
+              <div><dt>Coverage</dt><dd>Half-day or full-day</dd></div>
+              <div><dt>Photographs</dt><dd>250+ edited images</dd></div>
+              <div><dt>Delivery</dt><dd>High-resolution online gallery</dd></div>
+            </dl>
+            <button
+              class="button session-book"
+              type="button"
+              data-booking-open
+              data-session-type="Event / Wedding"
+            >
+              Book this session <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="session-card">
+            <p class="session-number">03 <span>/ Product &amp; Brand</span></p>
+            <h3>Product <em>&amp;</em> Brand</h3>
+            <p class="session-description">
+              Considered imagery for your product, small business, or next
+              creative chapter.
+            </p>
+            <dl class="session-details">
+              <div><dt>Time</dt><dd>2–3 hours</dd></div>
+              <div><dt>Photographs</dt><dd>20+ polished images</dd></div>
+              <div><dt>Delivery</dt><dd>Web-ready private gallery</dd></div>
+            </dl>
+            <button
+              class="button session-book"
+              type="button"
+              data-booking-open
+              data-session-type="Product / Brand"
+            >
+              Book this session <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+
+          <article class="session-card">
+            <p class="session-number">04 <span>/ Street &amp; Lifestyle</span></p>
+            <h3>Street <em>&amp;</em> Lifestyle</h3>
+            <p class="session-description">
+              Candid, story-led photographs made while we wander, explore, and
+              let the day unfold.
+            </p>
+            <dl class="session-details">
+              <div><dt>Time</dt><dd>60–90 minutes</dd></div>
+              <div><dt>Photographs</dt><dd>30+ edited images</dd></div>
+              <div><dt>Delivery</dt><dd>Private online gallery</dd></div>
+            </dl>
+            <button
+              class="button session-book"
+              type="button"
+              data-booking-open
+              data-session-type="Street / Lifestyle"
+            >
+              Book this session <span aria-hidden="true">↗</span>
+            </button>
+          </article>
         </div>
       </section>
 

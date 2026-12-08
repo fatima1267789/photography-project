@@ -206,7 +206,7 @@ function initializeAmbientBackground(): void {
   if (!layer) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const particleCount = window.matchMedia("(max-width: 640px)").matches ? 13 : 22;
+  const particleCount = window.matchMedia("(max-width: 640px)").matches ? 6 : 10;
   const particles: AmbientParticle[] = Array.from({ length: particleCount }, (_, index) =>
     createAmbientParticle(index % 5 === 0 ? "camera" : "star"),
   );
@@ -423,12 +423,15 @@ function closeBookingModal(state: BookingModalState): void {
 }
 
 function initializeBookingModal(): void {
-  const openButton = document.querySelector<HTMLButtonElement>("[data-booking-open]");
+  const openButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-booking-open]"),
+  );
   const dialog = document.querySelector<HTMLDialogElement>("[data-booking-modal]");
   const form = document.querySelector<HTMLFormElement>("[data-booking-form]");
   const closeButton = document.querySelector<HTMLButtonElement>("[data-booking-close]");
   const submitButton = form?.querySelector<HTMLButtonElement>("[data-booking-submit]");
   const clientNameField = form?.querySelector<HTMLInputElement>('[name="clientName"]');
+  const sessionTypeField = form?.querySelector<HTMLSelectElement>('[name="sessionType"]');
   const successMessage = document.querySelector<HTMLElement>("[data-booking-success]");
   const fallbackMessage = document.querySelector<HTMLElement>("[data-booking-fallback]");
   const gmailFallback = document.querySelector<HTMLAnchorElement>(
@@ -437,12 +440,13 @@ function initializeBookingModal(): void {
   const mailtoFallback = document.querySelector<HTMLAnchorElement>("[data-booking-mailto]");
 
   if (
-    !openButton ||
+    openButtons.length === 0 ||
     !dialog ||
     !form ||
     !closeButton ||
     !submitButton ||
     !clientNameField ||
+    !sessionTypeField ||
     !successMessage ||
     !fallbackMessage ||
     !gmailFallback ||
@@ -459,16 +463,23 @@ function initializeBookingModal(): void {
     closeTimer: null,
   };
 
-  openButton.addEventListener("click", () => {
-    if (dialog.open) return;
+  openButtons.forEach((openButton) => {
+    openButton.addEventListener("click", () => {
+      if (dialog.open) return;
 
-    state.returnFocus = openButton;
-    successMessage.hidden = true;
-    fallbackMessage.hidden = true;
-    dialog.showModal();
-    clientNameField.focus();
-    window.requestAnimationFrame(() => {
-      if (dialog.open) dialog.classList.add("is-open");
+      const selectedSession = openButton.dataset.sessionType;
+      if (selectedSession && isSessionType(selectedSession)) {
+        sessionTypeField.value = selectedSession;
+      }
+
+      state.returnFocus = openButton;
+      successMessage.hidden = true;
+      fallbackMessage.hidden = true;
+      dialog.showModal();
+      clientNameField.focus();
+      window.requestAnimationFrame(() => {
+        if (dialog.open) dialog.classList.add("is-open");
+      });
     });
   });
 
@@ -556,9 +567,7 @@ function initializeBookingModal(): void {
 }
 
 function initializeSectionNavigation(): void {
-  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>(
-    '.site-nav a[href^="#"]',
-  );
+  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   sectionLinks.forEach((link) => {
